@@ -120,6 +120,34 @@ section{padding:80px 0;position:relative;overflow-x:clip}
 .accordion-button:not(.collapsed){background:var(--cu);color:#fff}
 .accordion-button:focus{box-shadow:none}
 
+
+/* عارض الصور (زي نتائج بحث الصور) */
+.vw{max-width:820px;margin:0 auto;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 16px 44px #0000001f;border:1px solid #ece1d4}
+.vbar{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid #ece1d4;font-weight:800}
+.vbar img{width:38px;height:38px;border-radius:50%;object-fit:contain;background:#fff;border:1px solid #ece1d4;padding:2px}
+.vmain{position:relative;background:var(--cd)}
+.vmain img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:opacity .3s}
+.vmain img.sw{opacity:.25}
+.vzoom{position:absolute;left:14px;bottom:14px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(23,23,26,.78);color:#fff;font-size:1.3rem;display:grid;place-items:center;cursor:pointer}
+.vinfo{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px 8px}
+.vinfo h3{font-size:1.1rem;margin:0;line-height:1.7;flex:1}
+.vgo{background:#1a5cff;border-radius:50px;padding:10px 22px;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:.3s}
+.vgo:hover{color:#fff;transform:translateY(-2px);box-shadow:0 8px 20px #1a5cff55}
+.vact{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 20px 18px}
+.vact button{border:0;border-radius:50px;padding:12px;background:#eaf0fb;color:var(--ch);font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;transition:.3s}
+.vact button:hover{background:#dbe6fa}
+.vgrid{columns:2;column-gap:12px;padding:0 14px 18px}
+.vc{break-inside:avoid;margin-bottom:16px;cursor:pointer}
+.vc img{width:100%;border-radius:20px;display:block;object-fit:cover;aspect-ratio:1.15;transition:.4s}
+.vc:nth-child(3n+2) img{aspect-ratio:.95}
+.vc:hover img{transform:scale(1.02);box-shadow:0 10px 24px #0003}
+.vc.on img{outline:3px solid var(--cu)}
+.vrow{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:8px 4px 0}
+.vrow b{display:block;font-size:.92rem;line-height:1.6;font-weight:500;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.vrow small{color:#6b6b70;font-size:.85rem}
+.vrow .bm{border:0;background:none;font-size:1.3rem;color:var(--ch);padding:0;line-height:1}
+.vrow .bm.on{color:var(--cu)}
+@media (min-width:768px){.vgrid{columns:3;column-gap:14px}.vmain img{aspect-ratio:16/10}}
 .fw,.fc{position:fixed;bottom:18px;z-index:1040;color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;transition:.3s}
 .fw{right:18px;width:60px;height:60px;border-radius:50%;background:#25d366;font-size:1.9rem;animation:pl 2s infinite}
 .fc{left:18px;height:60px;padding:0 22px;border-radius:50px;background:var(--g);background-size:300% 100%;font-weight:800;font-size:1.05rem;gap:8px;box-shadow:0 8px 24px #0004;animation:sw 5s linear infinite alternate}
@@ -584,6 +612,19 @@ footer a:hover{color:var(--cl)}
 </div>
 </section>
 
+<section id="viewer">
+<div class="container">
+<div class="sh rv"><small>شوف أعمالنا</small><h2>صور من تنفيذنا</h2></div>
+<div class="vw rv">
+<div class="vbar"><img src="css/logo.jpg" alt="شعار رواسي للمقاولات العامة"><span>رواسي للمقاولات العامة</span></div>
+<div class="vmain"><img id="vImg" src="css/p (3).jpg" alt="رواسي للمقاولات العامة - متخصصون في الحدادة وجميع أعمال المقاولات والبناء والتشطيب"><button type="button" class="vzoom" id="vZoom" data-bs-toggle="modal" data-bs-target="#gm" aria-label="تكبير الصورة"><i class="bi bi-arrows-fullscreen"></i></button></div>
+<div class="vinfo"><div style="flex:1"><h3 id="vTitle">رواسي للمقاولات العامة</h3><p id="vDesc" class="mb-0">متخصصون في الحدادة وجميع أعمال المقاولات والبناء والتشطيب.</p></div><a class="vgo" id="vGo" href="#" target="_blank" rel="noopener"><i class="bi bi-chevron-right"></i> انتقال</a></div>
+<div class="vact"><button type="button" id="vShare"><i class="bi bi-share"></i> مشاركة</button><button type="button" id="vSave"><i class="bi bi-bookmark"></i> حفظ</button></div>
+<div class="vgrid" id="vGrid"></div>
+</div>
+</div>
+</section>
+
 <section id="cities">
 <div class="container">
 <div class="sh rv"><small>مناطق الخدمة</small><h2>نخدمكم في جدة، مكة، رابغ، وجميع مدن المملكة</h2></div>
@@ -747,6 +788,39 @@ toggleGalleryBtn.innerHTML='<i class="bi bi-grid-3x3-gap-fill"></i> عرض جم�
 document.getElementById('gallery').scrollIntoView({behavior:'smooth',block:'start'});
 }
 });
+
+
+const V=[[3,'رواسي للمقاولات العامة','متخصصون في الحدادة وجميع أعمال المقاولات والبناء والتشطيب.']].concat(S.map(x=>[x[2],x[0]])).filter((v,i,a)=>a.findIndex(z=>z[0]===v[0])===i);
+let vCur=V[0];
+const vImg=document.getElementById('vImg'),vTitle=document.getElementById('vTitle'),vGo=document.getElementById('vGo'),vSave=document.getElementById('vSave'),vGrid=document.getElementById('vGrid');
+const vSrc=n=>'css/p ('+n+').jpg';
+vGrid.innerHTML=V.map((v,i)=>'<div class="vc'+(i?'':' on')+'" data-i="'+i+'"><img src="'+vSrc(v[0])+'" alt="'+v[1]+' - '+N+'" loading="lazy" decoding="async"><div class="vrow"><div><b>'+v[1]+'</b><small>'+N+'</small></div><button type="button" class="bm" aria-label="حفظ"><i class="bi bi-bookmark"></i></button></div></div>').join('');
+const vSet=v=>{
+vCur=v;
+vImg.classList.add('sw');
+setTimeout(()=>{vImg.src=vSrc(v[0]);vImg.alt=v[1]+' - '+N;vImg.classList.remove('sw')},180);
+vTitle.textContent=v[2]?v[1]:v[1]+' | '+N;document.getElementById('vDesc').textContent=v[2]||'';
+const z=document.getElementById('vZoom');z.dataset.i=vSrc(v[0]);z.dataset.a=v[1]+' - '+N;
+vGo.href='https://wa.me/'+W+'?text='+encodeURIComponent('السلام عليكم، أرغب في عرض سعر: '+v[1]);
+vGrid.querySelectorAll('.vc').forEach(c=>c.classList.toggle('on',V[+c.dataset.i]===v));
+vSave.innerHTML='<i class="bi '+(saved.has(v[0])?'bi-bookmark-fill':'bi-bookmark')+'"></i> '+(saved.has(v[0])?'تم الحفظ':'حفظ');
+};
+const saved=new Set();
+vGrid.addEventListener('click',e=>{
+const b=e.target.closest('.bm'),c=e.target.closest('.vc');
+if(!c)return;
+const v=V[+c.dataset.i];
+if(b){const on=saved.has(v[0]);on?saved.delete(v[0]):saved.add(v[0]);b.classList.toggle('on',!on);b.firstElementChild.className='bi '+(on?'bi-bookmark':'bi-bookmark-fill');vSet(vCur);return}
+vSet(v);
+document.getElementById('viewer').scrollIntoView({behavior:'smooth',block:'start'});
+});
+vSave.addEventListener('click',()=>{const k=vCur[0];saved.has(k)?saved.delete(k):saved.add(k);vSet(vCur);vGrid.querySelectorAll('.vc').forEach(c=>{const v=V[+c.dataset.i],b=c.querySelector('.bm'),on=saved.has(v[0]);b.classList.toggle('on',on);b.firstElementChild.className='bi '+(on?'bi-bookmark-fill':'bi-bookmark')})});
+document.getElementById('vShare').addEventListener('click',()=>{
+const d={title:vCur[2]?vCur[1]:vCur[1]+' | '+N,text:vCur[1],url:location.href.split('#')[0]+'#viewer'};
+if(navigator.share)navigator.share(d).catch(()=>{});
+else window.open('https://wa.me/?text='+encodeURIComponent(d.title+' '+d.url),'_blank','noopener');
+});
+vSet(V[0]);
 
 const calcService=document.getElementById('calcService'),calcArea=document.getElementById('calcArea'),calcCity=document.getElementById('calcCity'),calcAreaVal=document.getElementById('calcAreaVal'),calcPrice=document.getElementById('calcPrice'),calcDays=document.getElementById('calcDays');
 let currentEstimate='حسب الاتفاق مع العميل';
